@@ -7,6 +7,7 @@
 - Treat decisions marked **Proposed** as candidates. Check their status before scaffolding the app, adding dependencies, or committing to a GitHub integration.
 - Run the checks relevant to the change. Report affected files, check results, and any untested behavior. Update the decision and progress logs when a change affects them.
 - Avoid destructive Git operations and force-pushing.
+- Follow the MVC layout. Use `models/` for data and domain logic, `controllers/` for actions and route orchestration, and `views/` for presentation. Keep Next.js entry points in `app/` thin.
 
 ## ProofStack pilot
 
@@ -26,4 +27,4 @@ rg -n -g '*.md' '\b[FDN][0-9]{2}\b' .
 
 Check that changed relative links and heading anchors resolve. Compare requirement and decision references with their definitions, and check that the roadmap covers F01–F12 and N01–N15.
 
-Once the app has been scaffolded, use the verified commands in [engineering practices](docs/BEST_PRACTICES.md). For authentication or access changes, verify with two student accounts and a signed-out session. For sync changes, verify a successful sync, a repeat sync, a rename, a failed page, and overlapping requests.
+Use the commands in [engineering practices](docs/BEST_PRACTICES.md). For authentication or access changes, verify with two student accounts and a signed-out session. For sync changes, verify a successful sync, a repeat sync, a rename, a failed page, and overlapping requests.

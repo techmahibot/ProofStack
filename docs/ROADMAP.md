@@ -20,6 +20,8 @@ See [requirements](REQUIREMENTS.md) for acceptance criteria and [decisions](DECI
 | 4. Manual projects and achievements | F08–F09 and completion of F06 | A student can add, edit, and remove their own self-reported projects and achievements. The dashboard shows available projects, skills, and achievements and gives a next action for empty sections. |
 | 5. Account and data controls | F11–F12 | A student can disconnect GitHub and stop future syncs. Confirmed account deletion revokes access and schedules data deletion under the retention policy. Unauthorised or unconfirmed requests make no changes. |
 
+Milestone 1 is implemented as a source preview. The build and automated data checks pass. The live Supabase and GitHub walkthrough is pending.
+
 Account and data controls must be ready before inviting pilot users.
 
 ## Pilot verification

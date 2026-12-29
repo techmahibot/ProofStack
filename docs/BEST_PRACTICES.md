@@ -2,7 +2,7 @@
 
 ## Code organisation
 
-- Keep dashboard pages and components in the Next.js app. Keep GitHub access, AI provider calls, and database operations that use privileged credentials in server-only modules. For example, GitHub request handlers can live under `app/api/github/` and reuse a client in `lib/github/server.ts`.
+- Use the MVC layout. Put presentation in `views/`, request handling in `controllers/`, and data access and domain rules in `models/`. Keep Next.js entry points in `app/` thin. For example, `app/api/github/connect/route.ts` delegates to `controllers/github/connect.ts`.
 - Keep request handlers focused on session checks, input validation, and returning results. Put repository sync and analysis logic in modules the API and worker can reuse.
 - Name records by their role and source. Use names such as `RepositorySync`, `AnalysisRun`, `SkillClaim`, and `SelfReportedAchievement` where those distinctions matter.
 - Add schema changes through migrations. Include ownership, uniqueness, and relationship constraints where appropriate. Consider how each migration affects records and jobs created before the change.
@@ -45,6 +45,14 @@
 | Dashboard or manual records | Check loading and empty states, invalid fields, editing and removal, keyboard navigation, responsive layout, and supported browsers. |
 | Account deletion or data retention | Check confirmation, access revocation, safe cleanup retries, and handling of queued or running jobs. Verify recovery and retention behaviour in a backup restoration exercise. |
 
-Use the exact targets in [requirements](REQUIREMENTS.md) and the [pilot verification steps](ROADMAP.md#pilot-verification). During planning, check relative Markdown links, heading anchors, and requirement and decision references. Once the app is scaffolded, add the verified install, run, lint, test, and build commands here.
+Use the exact targets in [requirements](REQUIREMENTS.md) and the [pilot verification steps](ROADMAP.md#pilot-verification). Check relative links and requirement references for documentation changes.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run typecheck
+npm run build
+```
 
 Before committing, review the staged changes for credentials, personal data, and unrelated files. Record completed checks and any remaining gaps in the [progress log](PROGRESS.md). Update the [decision log](DECISIONS.md) when a significant technical choice changes.

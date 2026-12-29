@@ -1,5 +1,12 @@
 # ProofStack architecture and data
 
+## Code layout
+
+- `models/` holds Supabase clients, data access, repository selection, and sync rules. The first-milestone schema lives in `supabase/migrations/`.
+- `controllers/` verifies sessions, handles forms and OAuth callbacks, and prepares page data.
+- `views/` renders pages, forms, and status states.
+- `app/` and `proxy.ts` expose the required Next.js entry points.
+
 ## User journey
 
 1. A student registers, signs in, and opens a private dashboard.
@@ -31,10 +38,12 @@ The server checks the ProofStack session before loading the dashboard. It querie
 
 ### GitHub connection and sync (F02, F03)
 
-1. The student starts authorization while signed in. The server binds the callback to the initiating session and saves the connection only after validating the response. Provider credentials remain server-side.
-2. When the student requests a sync, the API checks ownership and claims one active sync attempt for that connection. It fetches all pages from GitHub and filters the result to eligible repositories.
+1. The student starts authorization while signed in. The controller binds OAuth state and PKCE to the initiating student, validates the callback, and uses the user access token only to verify the GitHub identity. It stores the numeric account ID and login. No GitHub access or refresh token is retained.
+2. The manual sync form invokes a server action. Its controller verifies the session, and the model claims one active sync attempt for that connection. It resolves the current GitHub login by account ID, fetches all public repository pages, and filters them to the connected owner.
 3. Once the fetch succeeds, a database transaction verifies that the connection and sync attempt are still active. It updates repositories by GitHub repository ID and records the last successful sync time.
 4. If a page fetch or database write fails, the previous repository list remains available. The dashboard shows whether the student can retry or needs to reconnect GitHub.
+
+The first-milestone schema stores GitHub connections and repository records keyed to the Supabase Auth user. Student reads use row-level security. Transactions that write sync data use server-only database functions. The project and job entities below describe the broader pilot design.
 
 ### Project analysis, skills, and recommendations (F04, F05, F07, F10)
 
@@ -58,7 +67,7 @@ The API validates submitted fields and verifies ownership before creating, editi
 | Entity | Primary key | Relationships and constraints |
 | --- | --- | --- |
 | Student profile | Auth user ID | One profile per ProofStack account. Records the account lifecycle state. |
-| GitHub connection | Connection ID | Belongs to one student. At most one active connection per student. Stores provider account identity and server-side authorization information. |
+| GitHub connection | Connection ID | Belongs to one student. At most one active connection per student. Stores provider account identity. Future analysis access may need separate authorization. |
 | Project | Project ID | Belongs to one student. Stores its source as GitHub or self-reported. Imported projects reference a connection and are unique by connection and GitHub repository ID. |
 | Achievement | Achievement ID | Belongs to one student. Manually added achievements are self-reported. |
 | Analysis run | Analysis ID | Belongs to an imported project. Records the repository revision, status, and completion time. |

@@ -2,6 +2,14 @@
 
 Add the newest entry first and record evidence for completed work.
 
+## 2026-12-29 UTC — Build the first milestone
+
+- **Completed** — Implemented sign-in, GitHub account linking, manual public repository sync, and a private project dashboard. Organised the application into models, views, and controllers.
+- **Evidence** — The production build and type check pass. Four automated tests cover repository filtering, pagination failure, duplicate handling, database ownership, and atomic sync writes. Production HTTP checks cover the landing page, signed-out dashboard redirect, and GitHub route guards.
+- **Still untested** — Registration and email confirmation with a live Supabase project, the GitHub App authorization round trip, and a two-account walkthrough against the configured providers.
+- **Next action** — Run the [local setup](../README.md#run-locally) with test accounts and record the live walkthrough before inviting pilot users.
+- **Related decisions** — D02–D05 and D12.
+
 ## 2026-12-29 UTC — Align the pilot planning documents
 
 - **Completed** — Aligned the project overview, assistant guidance, and delivery order with the expanded F01–F12 scope and N01–N15 quality targets. Connected architecture and stack proposals to the decision log.

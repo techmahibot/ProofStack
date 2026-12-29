@@ -103,4 +103,13 @@ D01–D05 were drafted on 2026-12-28 UTC. The ProofStack project owner is respon
 - **Consequences** — The pilot needs uptime monitoring before launch and a completed backup restoration exercise. Record the first full month's uptime against N10.
 - **Revisit when** — Deployment tests show that a provider cannot meet the analysis, availability, or recovery targets.
 
+## D12 — MVC layout for the web app
+
+- **Status** — Accepted on 2026-12-29 UTC by the project owner.
+- **Context** — The web app needs clear boundaries between student-facing pages, request handling, and data access.
+- **Alternatives** — Keep features together under Next.js route folders or organise the application using MVC.
+- **Choice and reason** — Keep data and domain logic in `models/`, request orchestration in `controllers/`, and the interface in `views/`. Thin Next.js entry points delegate to those folders.
+- **Consequences** — The framework routing files stay in their required locations. Features may span multiple MVC folders.
+- **Revisit when** — A future worker shares enough domain code to require its own package.
+
 See [requirements](REQUIREMENTS.md) for acceptance criteria, [roadmap](ROADMAP.md) for milestones and pilot checks, [technology choices](TECH_STACK.md) for prototype comparisons, and [architecture](ARCHITECTURE.md) for how these choices fit together.
