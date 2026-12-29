@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.55 system-ui, sans-serif;
+  color: #182426;
+  background: #f1f4f0;
+  --ink: #182426;
+  --muted: #495c60;
+  --accent: #155b50;
+  --border: #c9d4ce;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+.shell { width: min(100% - 2rem, 62rem); margin-inline: auto; padding-block: clamp(2rem, 8vw, 6rem); }
+.landing { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(1.5rem, 6vw, 5rem); }
+.wordmark { color: var(--accent); font-size: 1rem; font-weight: 800; margin: 0 0 1.25rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.05; letter-spacing: -.055em; }
+h2 { line-height: 1.25; font-size: 1.35rem; }
+.intro > p:last-child, .muted { color: var(--muted); }
+.intro > p:last-child { margin-top: 1rem; max-width: 32ch; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 1.1rem; padding: clamp(1.25rem, 4vw, 2rem); }
+.form, .stack { display: grid; gap: 1rem; }
+.form { margin-top: 1rem; }
+label { display: grid; gap: .3rem; font-weight: 650; }
+input, button { font: inherit; border-radius: .55rem; }
+input { width: 100%; border: 1px solid #82968c; color: var(--ink); background: white; padding: .65rem .75rem; }
+button { cursor: pointer; background: var(--accent); color: #fff; border: 1px solid transparent; padding: .55rem .9rem; font-weight: 650; }
+button.secondary { color: var(--accent); background: white; border-color: #768f82; }
+button:disabled { cursor: progress; opacity: .7; }
+a { color: var(--accent); text-underline-offset: .18em; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #1961b1; outline-offset: 3px; }
+.actions, .dashboard-header { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.dashboard-header { justify-content: space-between; }
+.dashboard-header .wordmark { margin-bottom: .35rem; }
+.dashboard-header h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.notice { background: #e5f1ea; padding: .65rem .8rem; border-radius: .5rem; margin-block: .75rem; }
+.repos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .8rem; }
+.repo { border: 1px solid var(--border); border-radius: .7rem; padding: 1rem; overflow-wrap: anywhere; }
+.repo p { margin-top: .35rem; }
+@media (max-width: 42rem) { .landing { grid-template-columns: 1fr; } }
