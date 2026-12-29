@@ -1,17 +1,18 @@
 # ProofStack
 
-ProofStack helps students who build software on GitHub keep their project repositories in one place. The first release will give each student a private dashboard where they can connect a GitHub account and refresh their repository list on demand.
+ProofStack helps students organise their technical work, see which skills their projects demonstrate, and identify ways to improve. The pilot brings GitHub projects, evidence-backed skills, and self-reported achievements into a private dashboard.
 
 The project starts with a hypothesis that students collect GitHub links by hand when preparing résumés, portfolios, or applications. The first student cohort and its current workflow still need validation.
 
-## First release
+## Pilot workflow
 
 1. Create a ProofStack account and sign in.
 2. Connect one GitHub account.
-3. Manually sync eligible repositories.
-4. View repository names, links, and descriptions on a private dashboard.
+3. Manually sync eligible repositories and view them on the private dashboard.
+4. Analyse a project, inspect the evidence behind inferred skills, and request recommendations. Correct or reject skills where needed.
+5. Add and manage self-reported projects and achievements. Disconnect GitHub or delete the ProofStack account from the account controls.
 
-The proposed import scope is public repositories owned by the connected GitHub account, including owned forks. See [requirements](docs/REQUIREMENTS.md) for acceptance criteria and open questions.
+The proposed import scope is public repositories owned by the connected GitHub account, including owned forks. The first build milestone covers sign-in and repository sync. See the [roadmap](docs/ROADMAP.md) for the milestones that follow.
 
 ## Project status
 
@@ -21,8 +22,8 @@ ProofStack is in the planning stage. The requirements, architecture, and roadmap
 
 | Document | What it covers |
 | --- | --- |
-| [Requirements](docs/REQUIREMENTS.md) | v1 scope, acceptance criteria, and open questions |
-| [Roadmap](docs/ROADMAP.md) | Milestones and the first-release demo |
+| [Requirements](docs/REQUIREMENTS.md) | Pilot scope, acceptance criteria, and open decisions |
+| [Roadmap](docs/ROADMAP.md) | Build milestones, pilot verification, and demo |
 | [Technology choices](docs/TECH_STACK.md) | Proposed stack, alternatives, and what to validate |
 | [Architecture](docs/ARCHITECTURE.md) | User journey, request flow, and data model |
 | [Engineering practices](docs/BEST_PRACTICES.md) | Coding conventions and verification |

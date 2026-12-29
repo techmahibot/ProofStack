@@ -4,7 +4,7 @@
 
 - [x] Draft the expanded functional requirements (F01–F12) and quality targets (N01–N15).
 - [ ] Validate the student workflow with prospective users and confirm the first pilot cohort.
-- [ ] Update the architecture, technology choices, and decision log to cover repository analysis, AI-generated results, manual records, and account deletion.
+- [x] Update the architecture, technology choices, and decision log to cover repository analysis, AI-generated results, manual records, and account deletion.
 - [ ] Prototype ProofStack sign-in, account isolation, and read-only GitHub access. Confirm which repositories the integration can import.
 - [ ] Define the file selection rules for analysis, the required fields for manual records, the data retention policy, and the administrator actions needed for the pilot.
 

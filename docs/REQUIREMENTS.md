@@ -117,17 +117,18 @@ As a student, I want to delete my account so that I can control my personal info
 - Students can read and manage their own profiles, projects, skills, and achievements. They cannot access or modify another student's records.
 - Administrators can manage accounts and monitor system health. They cannot access raw GitHub credentials.
 - Unauthenticated visitors cannot access personal records.
-- GitHub repository access is read-only. The initial import scope is public repositories owned by the connected account. Any later private repository import requires explicit permission.
+- GitHub repository access is read-only. The proposed initial import scope is public repositories directly owned by the connected account, including owned public forks. Any later private repository import requires explicit permission. See [D02](DECISIONS.md#d02--sign-in-and-repository-scope).
 - Verify these rules with two student accounts, an administrator account, and a signed-out session. Include cross-account reads, direct API requests, and unauthorised attempts to modify records.
 
 ## Scope
 
-The expanded ProofStack scope includes F01–F12 and N01–N15. The previous first-release draft covered sign-in, GitHub connection, and repository sync. A proposed delivery order for the expanded scope is:
+The pilot scope includes F01–F12 and N01–N15. The proposed delivery order follows the [roadmap](ROADMAP.md#build-milestones).
 
 1. **Account and repository dashboard.** Build F01–F03 and the project list portion of F06.
-2. **Evidence and recommendations.** Add project analysis, skill identification, recommendations, and student corrections through F04, F05, F07, and F10. Display the results on the dashboard.
-3. **Manual records.** Add and manage self-reported projects and achievements through F08 and F09, then complete the dashboard in F06.
-4. **Account controls.** Include GitHub disconnection and account deletion through F11 and F12 before inviting pilot users.
+2. **Project analysis and skills.** Add F04, F05, and F10, then display skills and evidence on the dashboard.
+3. **Recommendations.** Add F07 using completed project analyses.
+4. **Manual records.** Add and manage self-reported projects and achievements through F08 and F09, then complete the dashboard in F06.
+5. **Account controls.** Include GitHub disconnection and account deletion through F11 and F12 before inviting pilot users.
 
 ## Open decisions
 
