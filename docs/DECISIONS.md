@@ -1,4 +1,3 @@
-```markdown
 # ProofStack decision log
 
 Record significant product and engineering choices here. Mark each decision **Proposed**, **Accepted**, or **Superseded**. When a choice changes, add a new entry and link it from the older one. Record the approval date and evidence when a decision is accepted.
@@ -105,4 +104,3 @@ D01–D05 were drafted on 2026-12-28 UTC. The ProofStack project owner is respon
 - **Revisit when** — Deployment tests show that a provider cannot meet the analysis, availability, or recovery targets.
 
 See [requirements](REQUIREMENTS.md) for acceptance criteria, [roadmap](ROADMAP.md) for milestones and pilot checks, [technology choices](TECH_STACK.md) for prototype comparisons, and [architecture](ARCHITECTURE.md) for how these choices fit together.
-```
