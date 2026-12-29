@@ -1,10 +1,11 @@
 # Project context
 
-- **Users and problem** — Students who build software projects on GitHub. We still need evidence about how they collect project links today and where that takes effort.
-- **First release** — Register and sign in, connect one GitHub account, manually sync eligible repositories, and view the list on a private dashboard. See [requirements](docs/REQUIREMENTS.md).
-- **Proposed technologies** — Next.js and TypeScript for the app, Supabase Auth for ProofStack sign-in, PostgreSQL for storage, and GitHub's API for repository access. See [technology choices](docs/TECH_STACK.md) and decisions D03–D05 in the [decision log](docs/DECISIONS.md).
-- **Current task** — Review the v1 scope and run the checks described in the roadmap before treating the stack as approved.
-- **Deferred** — Public portfolio links, exports, background sync, private repositories, and organization or contributor-only repositories.
-- **Open questions** — Who are the first students, is a private dashboard useful enough on its own, and should sign-in or repository eligibility change?
+- **Users and problem** — Students need a place to organise their technical work and see what their projects demonstrate. The first student cohort and its current workflow still need validation.
+- **Pilot scope** — A private dashboard for synced GitHub projects, project analysis, evidence-backed skills, recommendations, and self-reported projects and achievements. Students can correct inferred skills, disconnect GitHub, and delete their account. See [requirements](docs/REQUIREMENTS.md).
+- **First milestone** — Register and sign in, connect one GitHub account, and manually sync eligible public repositories to the project list. See the [roadmap](docs/ROADMAP.md).
+- **Proposed technologies** — Next.js and TypeScript, Supabase Auth, PostgreSQL, read-only GitHub access, and a TypeScript worker backed by a PostgreSQL queue. The AI provider, model, and hosting are open. See [technology choices](docs/TECH_STACK.md) and the [decision log](docs/DECISIONS.md).
+- **Current task** — Confirm the first pilot cohort and validate the sign-in, account isolation, and read-only GitHub flow before adopting the stack.
+- **Deferred** — Public portfolio links, exports, automatic repository sync, and private, organisation, or contributor-only repository imports. Analysis and account cleanup jobs are part of the pilot.
+- **Open decisions** — Analysis file selection, manual record fields, data retention, administrator actions, and final provider choices.
 
 Read [progress](docs/PROGRESS.md) for the latest verified work. Update this brief when the scope, priorities, or decision status changes.

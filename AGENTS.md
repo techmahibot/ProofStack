@@ -8,11 +8,12 @@
 - Run the checks relevant to the change. Report affected files, check results, and any untested behavior. Update the decision and progress logs when a change affects them.
 - Avoid destructive Git operations and force-pushing.
 
-## ProofStack v1
+## ProofStack pilot
 
-- Use F01–F03 as the working scope. A student registers and signs in, connects one GitHub account, manually syncs eligible repositories, and views the results on a private dashboard. Check D01 and D02 before changing sign-in, repository eligibility, or sharing.
+- Use F01–F12 as the pilot scope and the [roadmap](docs/ROADMAP.md) for build order. The first milestone covers F01–F03 and the project list in F06. Later milestones add analysis, skill evidence, recommendations, manual records, and account controls. Check D01 and D02 before changing sign-in, repository eligibility, or sharing.
 - Derive the student's identity from the server session. Verify ownership before reading a dashboard, managing a GitHub connection, or starting a sync. Keep credentials, GitHub access tokens, and personal data out of commits, fixtures, logs, and client responses.
 - For changes to sync, preserve the previous list when any fetch or write fails. Use the GitHub repository ID to keep one entry per repository per connection, including after a rename. Prevent overlapping writes for the same connection.
+- For analysis and account controls, follow the [architecture](docs/ARCHITECTURE.md) and verify evidence references, student corrections, safe job retries, and access changes after disconnection or account deletion.
 
 ## Project checks
 
@@ -20,9 +21,9 @@ While the project is in planning, run these commands from the ProofStack root to
 
 ```sh
 rg --files -g '*.md'
-rg -n -g '*.md' '\b(F0[1-3]|N01|D0[1-5])\b' .
+rg -n -g '*.md' '\b[FDN][0-9]{2}\b' .
 ```
 
-Check that changed relative links and heading anchors resolve. Compare requirement and decision references with their definitions, and check that the roadmap demo still follows F01–F03.
+Check that changed relative links and heading anchors resolve. Compare requirement and decision references with their definitions, and check that the roadmap covers F01–F12 and N01–N15.
 
 Once the app has been scaffolded, use the verified commands in [engineering practices](docs/BEST_PRACTICES.md). For authentication or access changes, verify with two student accounts and a signed-out session. For sync changes, verify a successful sync, a repeat sync, a rename, a failed page, and overlapping requests.
