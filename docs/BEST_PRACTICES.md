@@ -45,6 +45,6 @@
 | Dashboard or manual records | Check loading and empty states, invalid fields, editing and removal, keyboard navigation, responsive layout, and supported browsers. |
 | Account deletion or data retention | Check confirmation, access revocation, safe cleanup retries, and handling of queued or running jobs. Verify recovery and retention behaviour in a backup restoration exercise. |
 
-Use the exact targets in [requirements](REQUIREMENTS.md) and the pilot verification steps in the [roadmap](ROADMAP.md). During planning, check relative Markdown links and requirement and decision references. Once the app is scaffolded, add the verified install, run, lint, test, and build commands here.
+Use the exact targets in [requirements](REQUIREMENTS.md) and the [pilot verification steps](ROADMAP.md#pilot-verification). During planning, check relative Markdown links, heading anchors, and requirement and decision references. Once the app is scaffolded, add the verified install, run, lint, test, and build commands here.
 
 Before committing, review the staged changes for credentials, personal data, and unrelated files. Record completed checks and any remaining gaps in the [progress log](PROGRESS.md). Update the [decision log](DECISIONS.md) when a significant technical choice changes.

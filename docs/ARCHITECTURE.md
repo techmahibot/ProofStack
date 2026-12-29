@@ -21,7 +21,7 @@ See the [requirements](REQUIREMENTS.md) for acceptance criteria and the [roadmap
 | PostgreSQL-backed queue and TypeScript worker | Runs repository analysis and recommendation jobs, and processes scheduled account deletions. |
 | AI service | Uses selected repository evidence to produce structured analysis findings, candidate skills, and recommendations. The app validates the results before saving them. |
 
-The components are proposed in [technology choices](TECH_STACK.md). Confirm the authorization flow and job runner through the foundation prototypes.
+The components are proposed in [technology choices](TECH_STACK.md). Validate the authorization flow in [D04](DECISIONS.md#d04--github-authorization) and the job runner in [D06](DECISIONS.md#d06--background-processing) before adopting them.
 
 ## Request paths
 
@@ -85,3 +85,5 @@ Apply ownership checks across related records. For example, a request for a skil
 3. Confirm deletion timelines for projects, analyses, recommendations, and backups after disconnection or account deletion.
 4. Confirm which administrator actions are needed for the pilot and how those actions are audited.
 5. Choose the worker host and AI model after measuring analysis speed, evidence quality, and cost.
+
+Track these choices in the [decision log](DECISIONS.md), including D07 for analysis, D09 for retention, D10 for administrator access, and D11 for hosting.
